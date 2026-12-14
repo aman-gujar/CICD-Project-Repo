@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Meridian Dispatch | Independent Journalism</title>
+    <style>
+        :root {
+            --bg: #faf9f6;
+            --surface: #ffffff;
+            --ink: #1a1a1a;
+            --muted: #595959;
+            --accent: #9b1c1c;
+            --border: #dcd8ce;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+        }
+        .sans {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .top-bar {
+            border-bottom: 1px solid var(--border);
+            padding: 0.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        header {
+            text-align: center;
+            padding: 2.25rem 5% 1.75rem;
+            border-bottom: 3px double var(--ink);
+        }
+        .masthead {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+        .tagline {
+            font-size: 0.95rem;
+            color: var(--muted);
+            font-style: italic;
+            margin-top: 0.4rem;
+        }
+        nav {
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 5%;
+            text-align: center;
+            background: var(--bg);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        nav a {
+            color: var(--ink);
+            text-decoration: none;
+            margin: 0 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        main {
+            max-width: 1140px;
+            margin: 2.5rem auto;
+            padding: 0 5%;
+        }
+        .tag {
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        .lead-story {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+        .lead-story h1 {
+            font-size: 2.35rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .lead-story p {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+        }
+        .byline {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+        .byline strong {
+            color: var(--ink);
+        }
+        .lead-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 1.75rem;
+        }
+        .lead-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-list {
+            list-style: none;
+        }
+        .brief-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+        .brief-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 2.5rem 0 1.5rem;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 0.4rem;
+        }
+        .section-header h2 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+        }
+        article.card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        article.card h3 {
+            font-size: 1.3rem;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+        }
+        article.card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+        .newsletter {
+            background: var(--ink);
+            color: var(--bg);
+            padding: 3rem 5%;
+            margin-top: 3.5rem;
+            text-align: center;
+        }
+        .newsletter h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .newsletter p {
+            color: #c7c4bc;
+            max-width: 520px;
+            margin: 0 auto 1.5rem;
+            font-size: 0.95rem;
+        }
+        .newsletter form {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .newsletter input {
+            padding: 0.75rem 1rem;
+            width: 280px;
+            border: none;
+            font-size: 0.95rem;
+        }
+        .newsletter button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+            cursor: pointer;
+        }
+        .newsletter button:hover {
+            opacity: 0.9;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem 5%;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 768px) {
+            .masthead { font-size: 2.1rem; }
+            .lead-story { grid-template-columns: 1fr; gap: 1.5rem; }
+            .lead-story h1 { font-size: 1.8rem; }
+            nav a { display: inline-block; margin: 0.25rem 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar sans">
+        <span>Monday, December 14, 2026</span>
+        <span>Global Edition • Independent Reporting</span>
+    </div>
+
+    <header>
+        <div class="masthead">The Meridian Dispatch</div>
+        <div class="tagline">Clarity, Context, and Accountability in Every Story</div>
+    </header>
+
+    <nav class="sans">
+        <a href="#top-stories">World</a>
+        <a href="#investigations">Investigations</a>
+        <a href="#economy">Economy</a>
+        <a href="#tech">Technology</a>
+        <a href="#subscribe">Newsletter</a>
+    </nav>
+
+    <main>
+        <section id="top-stories" class="lead-story">
+            <div>
+                <span class="tag sans">Special Report • Infrastructure</span>
+                <h1>Global Grids Face a Defining Decade as Renewable Capacity Outpaces Storage</h1>
+                <p>Across three continents, energy planners are racing to modernize transmission lines and utility-scale batteries before peak demand strains aging regional networks.</p>
+                <div class="byline sans">By <strong>Elena Rostova</strong> &amp; <strong>Arjun Mehta</strong> • 7 min read</div>
+            </div>
+            <aside class="lead-box">
+                <span class="tag sans">Morning Briefing</span>
+                <h3>What You Need to Know Today</h3>
+                <ul class="brief-list sans">
+                    <li><strong>Trade Talks:</strong> Maritime regulators agree on unified digital customs standards across 18 major ports.</li>
+                    <li><strong>Public Health:</strong> New genomic surveillance networks cut regional outbreak detection times by half.</li>
+                    <li><strong>Urban Policy:</strong> Major metro areas expand congestion-free transit corridors ahead of 2027 targets.</li>
+                </ul>
+            </aside>
+        </section>
+
+        <div id="investigations" class="section-header sans">
+            <h2>Latest Dispatches</h2>
+        </div>
+
+        <section class="grid-3">
+            <article class="card">
+                <div>
+                    <span class="tag sans">Investigation</span>
+                    <h3>Inside the Supply Chains Behind Urban Water Recycling</h3>
+                    <p>Public records and municipal audits reveal how mid-sized cities are cutting freshwater dependency through closed-loop treatment plants.</p>
+                </div>
+                <div class="byline sans">By <strong>Marcus Vance</strong> • 5 min read</div>
+            </article>
+
+            <article id="economy" class="card">
+                <div>
+                    <span class="tag sans">Economy</span>
+                    <h3>Small Manufacturers Pivot to Micro-Factories Near Consumer Hubs</h3>
+                    <p>Rising freight volatility has accelerated a quiet shift toward automated, localized production lines in suburban industrial parks.</p>
+                </div>
+                <div class="byline sans">By <strong>Priya Nair</strong> • 4 min read</div>
+            </article>
+
+            <article id="tech" class="card">
+                <div>
+                    <span class="tag sans">Technology</span>
+                    <h3>Newsrooms Adopt Cryptographic Provenance to Verify Field Photography</h3>
+                    <p>Photojournalists are embedding hardware-level signatures at the moment of capture to help readers distinguish authentic reporting from synthetic media.</p>
+                </div>
+                <div class="byline sans">By <strong>David Lin</strong> • 6 min read</div>
+            </article>
+        </section>
+
+        <section id="subscribe" class="newsletter">
+            <h2>The Morning Dispatch</h2>
+            <p class="sans">Essential reporting, verified context, and investigative highlights delivered to your inbox every weekday at 7:00 AM.</p>
+            <form class="sans" onsubmit="event.preventDefault(); alert('Subscribed to The Morning Dispatch.'); this.reset();">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="sans">
+        <p>&copy; 2026 The Meridian Dispatch. All rights reserved. | Editorial Standards &amp; Corrections</p>
+    </footer>
+
+</body>
+</html>
