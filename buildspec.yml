@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Nothing to install"
+  build:
+    commands:
+      - echo "Preparing static website build environment..."
+artifacts:
+  files:
+    - '**/*'
+  exclude-paths:
+    - 'buildspec.yml'
+    - '.git/**/*'
